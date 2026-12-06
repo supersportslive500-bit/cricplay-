@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CricPlay - Cricket Prediction Game</title>
+<style>
+:root{--bg:#2a0a2e;--card:#1c0f26;--tx:#fff;--mut:#cbb;--gold:#ffc83d;--no:#ee6a8a;--yes:#43a0ee;--bd:#6a3a7a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a0a2e}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:linear-gradient(160deg,#4a1050,#7a1020 70%,#3a2a50);background-color:var(--bg);color:var(--tx);font-family:system-ui,Roboto,sans-serif;min-height:100vh;padding-bottom:70px}
+.hd{background:#000;text-align:center;padding:10px;font:italic 900 30px Georgia,serif;color:var(--gold);letter-spacing:1px}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:linear-gradient(90deg,#8a1a20,#f0a010)}
+.pill{background:#6a5a80;border-radius:8px;padding:3px 10px;font-size:14px}
+.sc{padding:12px 16px;background:rgba(0,0,0,.25)}.sc div{display:flex;justify-content:space-between;font-size:20px;font-weight:700;color:#ffe08a;margin:6px 0}.sc small{font-weight:400;color:var(--mut);font-size:15px}
+.card{margin:14px;padding:14px;border:1px solid var(--bd);border-radius:14px;background:rgba(28,15,38,.85)}
+input,select{width:100%;padding:11px;margin:5px 0;border-radius:10px;border:1px solid var(--bd);background:#190d22;color:#fff;font-size:15px}
+button{font:inherit;cursor:pointer}
+.btn{width:100%;padding:12px;border:0;border-radius:10px;background:linear-gradient(#ffd04a,#f0a010);color:#222;font-size:17px}
+.sm{padding:8px 12px;border-radius:8px;border:1px solid var(--bd);background:#2a1638;color:#fff}.sm.g{background:#f0b020;color:#222;border:0}.sm.r{background:#d03a3a;border:0}
+.user{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#190d22}
+.coin{color:var(--gold);font-weight:700;margin-right:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;text-align:center;padding:10px;background:#2a1240}
+.mh{display:flex;justify-content:space-between;padding:10px 16px;background:linear-gradient(90deg,#6a1a70,#a02060)}.mh small{color:#e9c}
+.mk{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.mk button{border:0;color:#fff;padding:16px 0;font-size:22px;font-weight:700;line-height:1.3}.mk button small{display:block;font-size:15px;font-weight:400}
+.mk .n{background:var(--no)}.mk .y{background:var(--yes)}
+.mk.s button{opacity:.55;filter:grayscale(.4)}.mk.s:after{content:"Suspend";position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:700;pointer-events:none}
+.hero{background:linear-gradient(#128a50,#0c6a3c);text-align:center;padding:18px;border-bottom:3px solid var(--gold)}.hero h1{margin:6px 0;font-size:64px;color:#ffe08a}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;background:#3a3248}
+.ob{border:0;border-radius:14px;background:#eadb3a;color:#111;padding:14px;display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:700;text-align:left}.ob b{border-right:2px dashed #111;padding-right:12px;margin-right:6px;font-size:18px}.ob small{display:block;font-weight:400}
+.ob.g{background:#2fd26a}.ob.p{background:#a8a0ff}.ob.w{background:#f55a4a}
+.rr{display:flex;gap:10px;align-items:center;padding:12px 16px;background:#000;overflow-x:auto}.rr i{flex:none;width:40px;height:40px;border-radius:50%;background:#eadb3a;color:#111;display:grid;place-items:center;font-style:normal;font-weight:700}.rr i.f{background:#2fd26a}
+.note{padding:12px 16px;font-size:14px;color:#ecd;background:rgba(120,10,30,.6)}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:linear-gradient(90deg,#8a1a20,#f0a010);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{flex:1;padding:18px 0;border:0;background:transparent;color:#fff;font-size:16px;border-top:3px solid transparent}.tabs button.on{border-top-color:#ffe08a;background:rgba(0,0,0,.25)}
+.row{display:grid;gap:6px}.r4{grid-template-columns:repeat(4,1fr)}.r3{grid-template-columns:repeat(3,1fr)}.r2{grid-template-columns:1fr 1fr}
+label{font-size:12px;color:var(--mut)}h3{margin:6px 0;font-size:15px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-end;z-index:20}.modal.on{display:flex}.modal>div{width:100%;background:#240f30;padding:18px;border-radius:18px 18px 0 0}
+.err{color:#ff8a8a;font-size:14px;min-height:18px}.hide{display:none}
+.og.sus{opacity:.45;pointer-events:none;position:relative}.og.sus:after{content:"Suspend";position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-weight:700;color:#fff}
+</style></head><body>
+<div class="hd" onclick="logoTap()">CricPlay</div>
+<div class="bar"><span>Cricket · Prediction Game</span><span class="pill" id="st">Not started</span></div>
+<div class="sc" id="sc"></div>
+<div id="app"></div>
+<div class="modal" id="md"><div><h3 id="mt"></h3><div id="mi" style="color:var(--mut);margin-bottom:6px"></div><input id="amt" type="number" min="1" placeholder="Stake (coins)"><div class="err" id="me"></div><div class="row r2"><button class="sm" onclick="cm()">Cancel</button><button class="btn" onclick="ok()">Place bet</button></div></div></div>
+<div class="tabs" id="tabs"></div>
+<script>
+const SUPABASE_URL="https://lklodsgdighlrmqbacpt.supabase.co",KEY="sb_publishable_PdWmCj_nhUn1k0CXKXycPA_A8c4Vfpu";
+const U=SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/rpc/";
+const $=id=>document.getElementById(id),v=id=>$(id).value;
+window.alert=m=>{let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.style.cssText="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000;color:#fff;border:1px solid #ffc83d;padding:10px 16px;border-radius:12px;z-index:50;max-width:90%;text-align:center";document.body.appendChild(t)}t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",2500)};
+function netErr(b){let e=$("net");if(!e){e=document.createElement("div");e.id="net";e.style.cssText="position:fixed;top:0;left:0;right:0;background:#c0381f;color:#fff;text-align:center;padding:6px;font-size:13px;z-index:60";e.textContent="Cannot reach database (retrying...)";document.body.appendChild(e)}e.style.display=b?"block":"none"}
+const ODDS={"0":2.18,"1":2.62,"2":7.92,"3":11,"4":6.52,"6":12.2,"W":6.87,"X":8.67};
+const LBL={"0":"0 RUNS","1":"1 RUNS","2":"2 RUNS","3":"3 RUNS","4":"4 RUNS","6":"6 RUNS","W":"WICKET","X":"EXTRA RUNS"};
+const CLS={"4":"g","6":"p","W":"w"};
+const DEF={tA:"SA",tB:"BGD",overs:50,inn:1,status:"Not started",a:{r:0,w:0,b:0},b:{r:0,w:0,b:0},balls:[],odds:ODDS,max:100000,ms:[]};
+const EM={LOGIN_FAILED:"Wrong ID or password",ADMIN_DENIED:"Wrong admin ID or password",NO_COINS:"Not enough coins",SUSPENDED:"Market is suspended",MAX_STAKE:"Above max stake",NOT_STARTED:"Press Start match first",NOTHING:"Nothing to undo",EXISTS:"User ID already exists",BAD_INPUT:"Check the values",NO_MARKET:"Market not found"};
+const em=e=>EM[e.message]||e.message||"Error";
+let showAdm=false,lt=0,OFF=0,G=null,P={},B=[],me=null,MP="",AU="",AP="",adminOK=false,tab="m",pend=null,sig="",lock=0;
+try{const s=JSON.parse(sessionStorage.getItem("cp_me")||"null");if(s){me=s.u;MP=s.p}const a=JSON.parse(sessionStorage.getItem("cp_adm")||"null");if(a){AU=a.a;AP=a.p;adminOK=true}}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ov=b=>Math.floor(b/6)+"."+b%6;
+async function rpc(fn,a){const r=await fetch(U+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(a||{})});const t=await r.text();let j=null;try{j=JSON.parse(t)}catch(e){}if(!r.ok)throw new Error((j&&j.message)||"HTTP "+r.status);return j}
+async function poll(f){try{G=await rpc("get_game");
+if(me){try{const s=await rpc("player_sync",{p_u:me,p_p:MP});P[me]={coins:s.coins};B=s.bets}catch(e){if(e.message=="LOGIN_FAILED")lo()}}
+if(adminOK){try{const s=await rpc("admin_state",{p_a:AU,p_p:AP});G=s.state;const q={};s.players.forEach(x=>q[x.uid]={coins:x.coins});if(me&&P[me])q[me]=q[me]||P[me];P=q}catch(e){if(e.message=="ADMIN_DENIED")alock()}}
+netErr(false);if(G&&G.now)OFF=G.now*1000-Date.now();const{now:_n,...Gs}=G||{};const n=JSON.stringify([Gs,P,B,me,adminOK]);if(f||n!=sig){sig=n;render()}}catch(e){netErr(true)}}
+function score(){const g=G||DEF,c=g.inn==1?g.a:g.b;$("st").textContent=g.status;
+$("sc").innerHTML=`<div><span>${esc(g.tA)}${g.inn==1?" 🟠":""}</span><span>${g.a.r}/${g.a.w}</span><small>${ov(g.a.b)} /${g.overs} Ovs</small></div><div><span>${esc(g.tB)}${g.inn==2?" 🟠":""}</span><span>${g.b.r}/${g.b.w}</span><small>${ov(g.b.b)} /${g.overs} Ovs</small></div><small style="color:var(--mut)">${esc(g.inn==1?g.tA:g.tB)} are ${c.r} for ${c.w}, from ${ov(c.b)} overs</small>`}
+function tabs(){const t=[["m","Markets"],["b","Ball by Ball"]];if(adminOK||showAdm||location.hash=="#admin")t.push(["a","Admin"]);
+$("tabs").innerHTML=t.map(x=>`<button class="${tab==x[0]?"on":""}" onclick="go('${x[0]}')">${x[1]}</button>`).join("")}
+function logoTap(){if(++lt>=5){showAdm=true;tab="a";render()}clearTimeout(logoTap.t);logoTap.t=setTimeout(()=>lt=0,2500)}
+function go(t){tab=t;render()}
+addEventListener("hashchange",()=>render());
+function userbar(){const p=P[me];return `<div class="user"><span>👤 ${esc(me)}</span><span><span class="coin">🪙 ${p?p.coins:0}</span><button class="sm" onclick="lo()">Logout</button></span></div>`}
+function login(){return `<div class="card"><h3 style="font-size:19px">Player login</h3><input id="lu" placeholder="User ID" autocomplete="off"><input id="lp" type="password" placeholder="Password"><button class="btn" onclick="li()">Log in</button><div class="err" id="le"></div><div style="font-size:14px;color:var(--mut)">Your ID and password come from the admin. Play coins have no cash value.</div></div>`}
+async function li(){const u=v("lu").trim(),p=v("lp");try{await rpc("login_player",{p_u:u,p_p:p});me=u;MP=p;sessionStorage.setItem("cp_me",JSON.stringify({u,p}));document.activeElement.blur();await poll(1)}catch(e){$("le").textContent=em(e)}}
+function lo(){me=null;MP="";try{sessionStorage.removeItem("cp_me")}catch(e){}poll(1)}
+function markets(){const g=G||DEF;if(!me)return login();
+return userbar()+`<div class="cols"><span>No</span><span>Yes</span></div>`+(g.ms.length?g.ms.map(m=>`<div class="mh"><span>${esc(m.name)}</span><small>Virtual coins</small></div><div class="mk ${m.s||m.done?"s":""}"><button class="n" onclick="bm('${m.id}','n')">${m.no}<small>${m.nr}</small></button><button class="y" onclick="bm('${m.id}','y')">${m.yes}<small>${m.yr}</small></button></div>`).join(""):`<div class="note">No markets yet.</div>`)+mybets()}
+function mybets(){return B.length?`<div class="card"><h3>My recent bets</h3>${B.map(b=>`<div style="display:flex;justify-content:space-between;font-size:14px;padding:4px 0"><span>${esc(b.lbl)}</span><span>${b.amount} · ${b.status}${b.payout>0?" +"+b.payout:""}</span></div>`).join("")}</div>`:""}
+function bbb(){const g=G||DEF;if(!me)return login();const n=g.balls.length+1,last=g.balls.slice(-6).reverse();
+return userbar()+`<div style="background:#244a6a;padding:12px 16px;display:flex;justify-content:space-between;font-weight:700"><span>BALL BY BALL</span><span>Overs ${ov(g.balls.length)}</span></div><div class="hero" style="position:relative"><div id="cdn" style="position:absolute;top:8px;right:12px"></div><div style="letter-spacing:4px;font-size:14px">BETS OPEN FOR</div><h1>BALL ${n}</h1><div><span style="background:#c0381f;border-radius:6px;padding:2px 8px">Ball ${n-1}</span> ${n>1?"was last result":"not started"}</div></div><div class="mh"><span>Runs - Ball ${n}</span><small>Virtual coins</small></div><div class="og ${bbs().st=="lock"?"sus":""}">${Object.keys(ODDS).map(k=>`<button class="ob ${CLS[k]||""}" onclick="bb('${k}')"><span><b>${g.odds[k]}</b></span><span style="flex:1">${LBL[k]}</span></button>`).join("")}</div><div class="note">Bets are for the next ball and are settled when the admin scores it. Play coins only, no real money.</div><div class="rr"><span style="font-weight:700">Recent Result</span>${last.map(r=>`<i class="${r=="4"||r=="6"?"f":""}">${r}</i>`).join("")}</div>`+mybets()}
+function bm(id,s){const m=G.ms.find(x=>x.id==id);if(m.s||m.done)return;const rate=s=="n"?m.nr:m.yr,line=s=="n"?m.no:m.yes;pend={t:"m",mk:id,s};op(`${m.name} · ${s=="n"?"No":"Yes"} ${line}`,`Rate ${rate}: win ${rate}% of stake, lose stake otherwise.`)}
+function bb(k){const g=G||DEF;if(bbs().st=="lock")return alert("Ball bets are suspended");pend={t:"b",k};op(`Ball ${g.balls.length+1} · ${LBL[k]}`,`Odds ${g.odds[k]}: win = stake × ${g.odds[k]}.`)}
+function op(t,i){$("mt").textContent=t;$("mi").textContent=i;$("amt").value="";$("me").textContent="";$("md").classList.add("on")}
+function cm(){$("md").classList.remove("on");pend=null}
+async function ok(){if(lock)return;const a=Math.floor(+v("amt"));if(!(a>0))return $("me").textContent="Enter a stake";lock=1;
+try{const r=await rpc("place_bet",{p_u:me,p_p:MP,p_kind:pend.t,p_mk:pend.mk||null,p_side:pend.s||null,p_key:pend.k||null,p_amt:a});cm();await poll(1);alert("Bet placed")}catch(e){$("me").textContent=em(e)}lock=0}
+// ---- admin ----
+function gate(){return `<div class="card"><h3 style="font-size:19px">Admin login</h3><input id="ai" placeholder="Admin ID" autocomplete="off"><input id="ap" type="password" placeholder="Admin password"><button class="btn" onclick="alogin()">Admin log in</button><div class="err" id="ae"></div></div>`}
+async function alogin(){const a=v("ai").trim(),p=v("ap");try{await rpc("admin_login",{p_a:a,p_p:p});AU=a;AP=p;adminOK=true;sessionStorage.setItem("cp_adm",JSON.stringify({a,p}));document.activeElement.blur();await poll(1)}catch(e){$("ae").textContent=em(e)}}
+function alock(){adminOK=false;AU=AP="";try{sessionStorage.removeItem("cp_adm")}catch(e){}poll(1)}
+async function act(fn,o,m){if(lock)return;lock=1;try{await rpc(fn,{p_a:AU,p_p:AP,...o});await poll(1);if(m)alert(m)}catch(e){if(e.message=="ADMIN_DENIED")alock();else alert(em(e))}lock=0}
+const save=p=>act("admin_set_state",{p_state:{...G,...p}});
+const sc=k=>act("admin_score",{p_k:k});
+const undo=()=>act("admin_undo",{},"Last ball undone");
+const startm=()=>act("admin_start",{},"Match started from 0/0");
+function settle(id){const r=v("res"+id);if(r==="")return alert("Enter result");act("admin_settle_market",{p_mid:id,p_res:+r},"Settled")}
+const sm=()=>save({tA:v("ta"),tB:v("tb"),overs:+v("ov"),status:v("ss"),max:+v("mx"),a:{r:+v("ar"),w:+v("aw"),b:+v("ab")},b:{r:+v("br"),w:+v("bw"),b:+v("bb")}});
+const so=()=>{const o={};Object.keys(ODDS).forEach(k=>o[k]=+v("od"+k));save({odds:o})};
+const am=()=>save({ms:[...G.ms,{id:"m"+Date.now(),name:"New market",no:100,nr:100,yes:101,yr:100,s:0,done:0}]});
+const mu=id=>save({ms:G.ms.map(m=>m.id==id?{...m,no:+v("no"+id),nr:+v("nr"+id),yes:+v("ye"+id),yr:+v("yr"+id),name:v("nm"+id)}:m)});
+const ms2=id=>save({ms:G.ms.map(m=>m.id==id?{...m,s:m.s?0:1}:m)});
+const md2=id=>save({ms:G.ms.filter(m=>m.id!=id)});
+const au=()=>act("admin_add_player",{p_uid:v("nu").trim(),p_pw:v("np"),p_coins:+v("nc")||0},"User added");
+const cd=(u,s)=>{const a=Math.abs(+v("am"+u));if(a)act("admin_adjust",{p_uid:u,p_delta:s*a},s>0?"Deposited":"Withdrawn")};
+const np2=u=>act("admin_set_pw",{p_uid:u,p_pw:v("pw"+u)},"Password changed");
+const achg=()=>act("admin_change_login",{p_na:v("ni").trim(),p_np:v("nq")},"Admin login changed (log in again)").then(()=>{});
+function admin(){const g=G||DEF;return `
+<div class="card"><h3>Live scoring</h3><div class="row r3" style="margin-bottom:6px">${["0","1","2","3","4","6"].map(k=>`<button class="sm" onclick="sc('${k}')">${k}</button>`).join("")}</div><div class="row r3"><button class="sm r" onclick="sc('W')">W</button><button class="sm" onclick="sc('Wd')">Wd</button><button class="sm" onclick="sc('Nb')">Nb</button></div><button class="sm r" style="width:100%;margin-top:6px" onclick="undo()">↩ Undo last ball</button>
+<div style="margin:8px 0;color:var(--mut);font-size:13px">Last balls: ${g.balls.slice(-8).join(" ")||"-"}</div>
+<div class="row r2"><button class="sm g" onclick="startm()">Start match</button><button class="sm" onclick="save({inn:2})">Start 2nd innings</button></div></div>
+<div class="card"><h3>Match settings</h3><div class="row r3"><div><label>Team A</label><input id="ta" value="${esc(g.tA)}"></div><div><label>Team B</label><input id="tb" value="${esc(g.tB)}"></div><div><label>Overs</label><input id="ov" type="number" value="${g.overs}"></div></div>
+<div class="row r2"><div><label>Status</label><input id="ss" value="${esc(g.status)}"></div><div><label>Max stake</label><input id="mx" type="number" value="${g.max}"></div></div>
+<div class="row r3"><div><label>${esc(g.tA)} runs</label><input id="ar" type="number" value="${g.a.r}"></div><div><label>Wkts</label><input id="aw" type="number" value="${g.a.w}"></div><div><label>Balls</label><input id="ab" type="number" value="${g.a.b}"></div><div><label>${esc(g.tB)} runs</label><input id="br" type="number" value="${g.b.r}"></div><div><label>Wkts</label><input id="bw" type="number" value="${g.b.w}"></div><div><label>Balls</label><input id="bb" type="number" value="${g.b.b}"></div></div>
+<button class="sm g" style="margin-top:8px" onclick="sm()">Save settings</button></div>
+<div class="card"><h3>Ball by ball odds</h3><div class="row r4">${Object.keys(ODDS).map(k=>`<div><label>${LBL[k]}</label><input id="od${k}" type="number" step="0.01" value="${g.odds[k]}"></div>`).join("")}</div><button class="sm g" style="margin-top:8px" onclick="so()">Save odds</button><button class="sm ${g.bs?"g":"r"}" style="margin:8px 0 0 8px" onclick="bbtog()">${g.bs?"▶ Resume":"⏸ Suspend"}</button><span id="acd" style="margin-left:8px;font-size:13px;color:var(--mut)"></span></div>
+<h3 style="padding:0 14px">Markets</h3>${g.ms.map(m=>`<div class="card"><label>Name</label><input id="nm${m.id}" value="${esc(m.name)}"><div class="row r4"><div><label>No</label><input id="no${m.id}" type="number" value="${m.no}"></div><div><label>No rate</label><input id="nr${m.id}" type="number" value="${m.nr}"></div><div><label>Yes</label><input id="ye${m.id}" type="number" value="${m.yes}"></div><div><label>Yes rate</label><input id="yr${m.id}" type="number" value="${m.yr}"></div></div>
+<div class="row r3" style="margin-top:6px"><button class="sm" onclick="mu('${m.id}')">Update</button><button class="sm" onclick="ms2('${m.id}')">${m.s?"Resume":"Suspend"}</button><span></span></div>
+<div class="row" style="grid-template-columns:1fr auto auto;margin-top:6px"><input id="res${m.id}" type="number" placeholder="Result"><button class="sm g" onclick="settle('${m.id}')">${m.done?"Settled":"Settle"}</button><button class="sm r" onclick="md2('${m.id}')">Delete</button></div></div>`).join("")}
+<div style="padding:0 14px"><button class="sm g" onclick="am()">+ Add market</button></div>
+<h3 style="padding:14px 14px 0">Players</h3><div class="card"><h3>Add new user</h3><div class="row r3"><div><label>User ID</label><input id="nu"></div><div><label>Password</label><input id="np"></div><div><label>Start coins</label><input id="nc" type="number" value="1000"></div></div><button class="btn" style="margin-top:8px" onclick="au()">+ Add user</button></div>
+${Object.keys(P).filter(u=>adminOK).map(u=>`<div class="card"><div style="display:flex;justify-content:space-between"><b style="color:var(--gold)">${esc(u)}</b><span class="coin">🪙 ${P[u].coins}</span></div><input id="pw${esc(u)}" placeholder="New password (4+ characters)"><div class="row" style="grid-template-columns:1fr auto auto auto"><input id="am${esc(u)}" type="number" placeholder="Amount"><button class="sm g" onclick="cd('${esc(u)}',1)">Deposit</button><button class="sm" onclick="cd('${esc(u)}',-1)">Withdraw</button><button class="sm" onclick="np2('${esc(u)}')">Set pw</button></div></div>`).join("")}
+<div class="card"><h3>Change admin login</h3><div class="row r2"><input id="ni" placeholder="New admin ID"><input id="nq" type="password" placeholder="New password (6+)"></div><button class="sm g" onclick="achg()">Change</button></div>
+<div style="padding:0 14px"><button class="btn" onclick="alock()">Lock admin</button></div>`}
+function bbs(){const g=G||DEF;if(!g.bs)return{st:"open"};const r=g.bs+30-(Date.now()+OFF)/1000;return r>0?{st:"cd",n:Math.ceil(r)}:{st:"lock"}}
+function tick(){const s=bbs(),c=$("cdn");if(c)c.innerHTML=s.st=="cd"?`<span style="display:inline-grid;place-items:center;min-width:44px;height:44px;border-radius:50%;background:#c0381f;border:2px solid #ffe08a;font-size:22px;font-weight:700">${s.n}</span>`:"";const o=document.querySelector(".og");if(o)o.classList.toggle("sus",s.st=="lock");const a=$("acd");if(a)a.textContent=s.st=="cd"?"Countdown "+s.n:s.st=="lock"?"Bets locked":"Bets open"}
+const bbtog=()=>act((G||DEF).bs?"admin_bb_resume":"admin_bb_suspend",{});
+function render(){tabs();score();const a=document.activeElement;if(a&&a.tagName=="INPUT"&&a.closest("#app"))return;
+$("app").innerHTML=tab=="a"&&(adminOK||showAdm||location.hash=="#admin")?(adminOK?admin():gate()):tab=="b"?bbb():markets();tick()}
+render();poll(1);setInterval(poll,2000);setInterval(tick,500);
+</script></body></html>
